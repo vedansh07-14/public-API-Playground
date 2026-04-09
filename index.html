@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground | Modern Dashboard</title>
+    <meta name="description" content="Explore various public APIs in a clean, interactive dashboard layout.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header>
+        <div class="header-badge">🚀 Live API Dashboard</div>
+        <h1 id="main-title">Public API<br><span class="gradient-text">Playground</span></h1>
+        <p class="subtitle">Six real-world APIs. One beautiful interface.</p>
+    </header>
+
+    <main class="dashboard-grid">
+
+        <!-- 1. Dog Finder -->
+        <section class="card" id="dog-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-blue"><i class="fa-solid fa-dog"></i></div>
+                <div>
+                    <h2>Dog Finder</h2>
+                    <p class="card-sub">Random dog images & breeds</p>
+                </div>
+            </div>
+            <div class="card-content" id="dog-display">
+                <div class="placeholder-content">
+                    <div class="placeholder-icon">🐶</div>
+                    <p>Click below to meet your furry friend!</p>
+                </div>
+            </div>
+            <div class="loader" id="dog-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="dog-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="get-dog-btn"><i class="fa-solid fa-shuffle"></i> Get Dog</button>
+                <button class="btn btn-ghost" id="copy-dog-url" disabled><i class="fa-solid fa-copy"></i> Copy URL</button>
+            </div>
+        </section>
+
+        <!-- 2. Joke Generator -->
+        <section class="card" id="joke-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-yellow"><i class="fa-solid fa-face-grin-tears"></i></div>
+                <div>
+                    <h2>Joke Generator</h2>
+                    <p class="card-sub">Punchlines guaranteed</p>
+                </div>
+            </div>
+            <div class="card-content" id="joke-display">
+                <div class="placeholder-content">
+                    <div class="placeholder-icon">😂</div>
+                    <p>Ready for a laugh?</p>
+                </div>
+            </div>
+            <div class="loader" id="joke-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="joke-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="get-joke-btn"><i class="fa-solid fa-dice"></i> Get Joke</button>
+            </div>
+        </section>
+
+        <!-- 3. Random User -->
+        <section class="card" id="user-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-purple"><i class="fa-solid fa-user-astronaut"></i></div>
+                <div>
+                    <h2>Random User</h2>
+                    <p class="card-sub">Global user profiles</p>
+                </div>
+            </div>
+            <div class="card-content" id="user-display">
+                <div class="placeholder-content">
+                    <div class="placeholder-icon">👤</div>
+                    <p>Discover a stranger from anywhere.</p>
+                </div>
+            </div>
+            <div class="loader" id="user-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="user-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="get-user-btn"><i class="fa-solid fa-arrows-rotate"></i> Get User</button>
+            </div>
+        </section>
+
+        <!-- 4. QR Generator -->
+        <section class="card" id="qr-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-green"><i class="fa-solid fa-qrcode"></i></div>
+                <div>
+                    <h2>QR Generator</h2>
+                    <p class="card-sub">Encode any URL or text</p>
+                </div>
+            </div>
+            <div class="card-content">
+                <input type="text" id="qr-input" placeholder="Enter URL or text to encode…" class="input-field">
+                <div class="size-selector">
+                    <span class="size-label">Size:</span>
+                    <label class="radio-pill"><input type="radio" name="qr-size" value="150" checked><span>Small</span></label>
+                    <label class="radio-pill"><input type="radio" name="qr-size" value="300"><span>Large</span></label>
+                </div>
+                <div id="qr-display"></div>
+            </div>
+            <div class="loader" id="qr-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="qr-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="generate-qr-btn"><i class="fa-solid fa-bolt"></i> Generate</button>
+                <button class="btn btn-ghost" id="download-qr-btn" disabled><i class="fa-solid fa-download"></i> Download</button>
+            </div>
+        </section>
+
+        <!-- 5. Book Search -->
+        <section class="card" id="book-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-orange"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <h2>Book Search</h2>
+                    <p class="card-sub">Lookup by ISBN number</p>
+                </div>
+            </div>
+            <div class="card-content">
+                <input type="text" id="isbn-input" placeholder="ISBN (e.g. 0451526538)" class="input-field">
+                <div id="book-display"></div>
+            </div>
+            <div class="loader" id="book-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="book-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="get-book-btn"><i class="fa-solid fa-magnifying-glass"></i> Get Book</button>
+            </div>
+        </section>
+
+        <!-- 6. Music Search -->
+        <section class="card" id="music-card">
+            <div class="card-glow"></div>
+            <div class="card-header">
+                <div class="icon-wrap icon-pink"><i class="fa-solid fa-headphones"></i></div>
+                <div>
+                    <h2>Music Search</h2>
+                    <p class="card-sub">Powered by JioSaavn</p>
+                </div>
+            </div>
+            <div class="card-content">
+                <input type="text" id="music-input" placeholder="Search a song…" class="input-field">
+                <div id="music-display"></div>
+            </div>
+            <div class="loader" id="music-loader"><div class="spinner"></div></div>
+            <div class="error-msg" id="music-error"></div>
+            <div class="card-actions">
+                <button class="btn btn-primary" id="search-music-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
